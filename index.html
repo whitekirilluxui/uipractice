@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f6f3" />
+    <meta name="description" content="UI Practice — тренируйте насмотренность, копируя интерфейсы и замечая детали." />
+    <title>UI Practice — тренировка визуала</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;450;500;550;600;650;700;750&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="UI Practice — главная"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>ui<span class="brand-light">practice</span><span class="brand-period">.</span></span></a>
+        <div class="topbar-center"><span class="topbar-index">01 / 01</span><span class="topbar-divider"></span><span>Копирование интерфейса</span></div>
+        <button class="text-button topbar-library" id="openLibraryTop" type="button">Библиотека <span class="button-count">03</span></button>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <div class="intro-overline"><span class="eyebrow-line"></span> УПРАЖНЕНИЕ / 01</div>
+          <div class="intro-layout">
+            <h1 id="page-title">Повторите<br /><em>интерфейс.</em></h1>
+            <div class="intro-side"><p>Внимательно изучите референс справа и воссоздайте его в своём редакторе. Когда закончите, загрузите результат слева.</p><div class="step-note"><span class="step-dot"></span> Один экран. Внимание к каждой детали.</div></div>
+          </div>
+        </section>
+
+        <section class="task-bar" aria-label="Текущее задание">
+          <div class="task-identity"><div class="task-overline">ТЕКУЩЕЕ ЗАДАНИЕ <span class="task-rule"></span> <span id="taskNumber">№ 001</span></div><div class="task-name-row"><h2 id="taskTitle">Финансовый дашборд</h2><span id="difficultyBadge" class="difficulty-badge">Базовый</span></div></div>
+          <div class="task-actions"><button class="outline-button" id="randomTask" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3c4.5 0 7.5 10 12 10h3M18 14l3 3-3 3M3 17h3c1.7 0 3-1.1 4.2-2.8M13.8 9.8C15 8.1 16.3 7 18 7h3M18 4l3 3-3 3"/></svg>Случайный</button><button class="dark-button" id="openLibrary" type="button">Выбрать из библиотеки <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></button></div>
+        </section>
+
+        <section class="workspace" aria-label="Рабочая область">
+          <div class="work-panel user-panel">
+            <div class="panel-heading"><div><div class="panel-kicker"><span class="panel-number">01</span> ВАША РАБОТА</div><h3>Ваш макет</h3></div><span class="panel-status" id="uploadStatus"><span class="status-circle"></span> Ожидает загрузки</span></div>
+            <div class="upload-stage" id="dropZone" role="button" tabindex="0" aria-label="Загрузить свой макет в формате SVG или PNG">
+              <input id="fileInput" class="visually-hidden" type="file" accept=".svg,.png,image/svg+xml,image/png" aria-label="Выбрать файл SVG или PNG" />
+              <div class="upload-empty" id="uploadEmpty"><div class="upload-symbol"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 21V7m-5 5 5-5 5 5M6 20v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4"/></svg></div><strong>Перетащите ваш экран сюда</strong><span>или <span class="inline-link">выберите файл</span> на устройстве</span><small>SVG или PNG · до 10 МБ</small></div>
+              <div class="upload-preview" id="uploadPreview" hidden><img id="uploadedImage" alt="Предпросмотр загруженного макета" /><span class="preview-hover">Нажмите, чтобы заменить файл</span></div>
+            </div>
+            <div class="panel-foot"><div class="file-info" id="fileInfo"><span class="foot-icon">↗</span> Экспортируйте готовый экран из вашего редактора</div><button class="remove-button" id="removeFile" type="button" hidden>Удалить файл</button></div>
+            <div class="upload-message" id="uploadMessage" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="work-panel reference-panel">
+            <div class="panel-heading"><div><div class="panel-kicker"><span class="panel-number">02</span> РЕФЕРЕНС</div><h3>Что повторить</h3></div><span class="panel-status reference-status"><span class="status-circle"></span> Оригинал</span></div>
+            <div class="reference-stage" id="referenceStage" aria-label="Референс интерфейса"></div>
+            <div class="panel-foot"><div class="file-info"><span class="foot-icon">◫</span><span id="referenceSize">1440 × 900 px</span></div><button class="text-button" id="viewReference" type="button">Открыть крупно <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6 12 12 6M7 6h5v5"/></svg></button></div>
+          </div>
+        </section>
+
+        <div class="bottom-line"><span>Наблюдайте за пропорциями, типографикой, отступами и цветом.</span><span>UI PRACTICE / ВЕРСИЯ 01</span></div>
+      </main>
+    </div>
+
+    <dialog id="libraryDialog" class="modal library-dialog" aria-labelledby="libraryTitle"><div class="modal-header"><div><span class="modal-kicker">БИБЛИОТЕКА / 03 ЭКРАНА</span><h2 id="libraryTitle">Выберите интерфейс</h2></div><button type="button" class="close-button" data-close="libraryDialog" aria-label="Закрыть библиотеку">×</button></div><p class="modal-intro">Три демонстрационных задания для первой версии. Свою коллекцию можно будет добавить позже.</p><div class="library-grid" id="libraryGrid"></div></dialog>
+    <dialog id="referenceDialog" class="modal reference-dialog" aria-labelledby="referenceDialogTitle"><div class="modal-header"><div><span class="modal-kicker">РЕФЕРЕНС / ОРИГИНАЛ</span><h2 id="referenceDialogTitle">Финансовый дашборд</h2></div><button type="button" class="close-button" data-close="referenceDialog" aria-label="Закрыть референс">×</button></div><div class="large-reference" id="largeReference"></div></dialog>
+  </body>
+</html>
+
